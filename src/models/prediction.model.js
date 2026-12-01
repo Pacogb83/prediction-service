@@ -1,0 +1,16 @@
+const mongoose = require("mongoose");
+const Schema = mongoose.Schema;
+
+const PredictionSchema = new Schema({
+    dataId: { type: String, default: null },
+    features: { type: [Number], required: true },
+    featureCount: { type: Number, required: true },
+    prediction: { type: Number, required: true },
+    source: { type: String, default: "unknown" },
+    correlationId: { type: String, default: null },
+    latencyMs: { type: Number, required: true },
+    modelVersion: { type: String, required: true },
+    timestamp: { type: Date, default: Date.now }
+});
+
+module.exports = mongoose.model("Prediction", PredictionSchema);
