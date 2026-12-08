@@ -3,10 +3,15 @@ const path = require("path");
 const fs = require("fs");
 const Prediction = require("../models/prediction.model");
 
-const MODEL_VERSION = "v1.0";
+const MODEL_VERSION = process.env.MODEL_VERSION || "v1.0";
 
-const modelPath = path.join(__dirname, "../../modelo/modelo.onnx");
-const normPath = path.join(__dirname, "../../modelo/normalizacion.json");
+const modelPath = process.env.MODEL_PATH
+    ? path.resolve(process.env.MODEL_PATH)
+    : path.join(__dirname, "../../modelo/modelo.onnx");
+
+const normPath = process.env.NORM_PATH
+    ? path.resolve(process.env.NORM_PATH)
+    : path.join(__dirname, "../../modelo/normalizacion.json");
 
 const norm = JSON.parse(fs.readFileSync(normPath, "utf8"));
 
